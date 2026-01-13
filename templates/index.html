@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Table Viewer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/bootstrap.min.css
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Upload CSV or Enter Python Dictionary</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="dict_input" class="form-label">Python Dictionary</label>
+            <textarea class="form-control" name="dict_input" rows="5" placeholder="{'Name': ['Alice', 'Bob'], 'Age': [25, 30]}"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="csv_file" class="form-label">Upload CSV File</label>
+            <input class="form-control" type="file" name="csv_file">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger mt-3">{{ error }}</div>
+    {% endif %}
+
+    {% if table %}
+        <h3 class="mt-5">Rendered Table</h3>
+        <div>{{ table|safe }}</div>
+    {% endif %}
+</div>
+</body>
+</html>
